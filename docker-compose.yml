@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  shift-agents-store:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - GH_PAT=${GH_PAT:-}
+      - RECAPTCHA_SITE_KEY=${RECAPTCHA_SITE_KEY:-}
+      - RECAPTCHA_SECRET_KEY=${RECAPTCHA_SECRET_KEY:-}
+    volumes:
+      - ./prompts.db:/app/prompts.db  # Optional: persist database outside container
+    restart: unless-stopped
+
